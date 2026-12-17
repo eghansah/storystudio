@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/eghansah/storystudio/main/format/storystudio-v2.schema.json",
+  "format": "storystudio.manuscript",
+  "version": 2,
+  "title": "The Ferry",
+  "chapters": [
+    {
+      "title": "The Landing",
+      "markdown": "Ama reached the landing before dawn.\n\n\"You're late,\" said Kofi.\n\n---\n\nThe ferry had *already* gone.",
+      "notes": [{"paragraph": 1, "text": "Say which month it is."}]
+    },
+    {
+      "title": "Across",
+      "markdown": "They crossed by canoe."
+    }
+  ],
+  "bible": {
+    "entries": [
+      {"kind": "character", "name": "Ama", "summary": "A trader.", "chapter": "The Landing"},
+      {"kind": "character", "name": "Kofi", "summary": "Ama's brother."},
+      {"kind": "location", "name": "The landing", "details": "A mud bank with one lamp."}
+    ],
+    "relationships": [{"from": "Kofi", "to": "Ama", "label": "brother of"}]
+  }
+}

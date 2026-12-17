@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/eghansah/storystudio/main/format/storystudio-v2.schema.json",
+  "format": "storystudio.manuscript",
+  "version": 2,
+  "partial": true,
+  "chapters": [
+    {
+      "title": "Across",
+      "markdown": "They crossed by canoe, saying nothing."
+    }
+  ]
+}
