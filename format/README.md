@@ -31,6 +31,7 @@ Story Studio shows a preview before changing an existing story, where the author
 | `exportedAt` | no | From an export; used to warn when the story was edited since |
 | `partial` | no | `true`: only some chapters are listed; the others stay, and the order is unchanged (new chapters go at the end) |
 | `bible` | no | `{"entries": [...], "relationships": [...]}` |
+| `book` | no | `{"genre": "cosy mystery", "readers": "Adult"}`: what kind of book it is and who it is for. Both, or both empty (which clears them). Leave the key out to leave them alone. Story Studio 0.20.0 and earlier refuse a file that has it |
 
 ## Chapter
 
