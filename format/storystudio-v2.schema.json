@@ -32,10 +32,25 @@
         "entries": {"type": "array", "maxItems": 1000, "items": {"$ref": "#/$defs/entry"}},
         "relationships": {"type": "array", "maxItems": 5000, "items": {"$ref": "#/$defs/relationship"}}
       }
-    }
+    },
+    "pronunciations": {"type": "array", "maxItems": 2000, "description": "Story Studio 0.25.0 and later.", "items": {"$ref": "#/$defs/pronunciation"}}
   },
   "$defs": {
     "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$"},
+    "pronunciation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["word", "spoken"],
+      "properties": {
+        "word": {"type": "string", "minLength": 1, "maxLength": 80},
+        "spoken": {"type": "string", "minLength": 1, "maxLength": 80},
+        "chapterId": {"$ref": "#/$defs/id"},
+        "paragraphId": {"type": "string", "maxLength": 64},
+        "before": {"type": "string"},
+        "after": {"type": "string"},
+        "occurrence": {"type": "integer", "minimum": 0}
+      }
+    },
     "chapter": {
       "type": "object",
       "additionalProperties": false,

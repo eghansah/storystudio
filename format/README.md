@@ -32,6 +32,7 @@ Story Studio shows a preview before changing an existing story, where the author
 | `partial` | no | `true`: only some chapters are listed; the others stay, and the order is unchanged (new chapters go at the end) |
 | `bible` | no | `{"entries": [...], "relationships": [...]}` |
 | `book` | no | `{"genre": "cosy mystery", "readers": "Adult"}`: what kind of book it is and who it is for. Both, or both empty (which clears them). Leave the key out to leave them alone. Story Studio 0.20.0 and earlier refuse a file that has it |
+| `pronunciations` | no | How the narrator says words; see below. Leave the key out to leave them alone. Written only when some are set. Story Studio 0.24.0 and earlier refuse a file that has it |
 
 ## Chapter
 
@@ -76,8 +77,14 @@ Name the paragraph with `paragraphId` (from an export) or `paragraph`, counting 
 
 `from` and `to` are two different entries, by id or by a name or alias that only one entry has. `label` is 1 to 80 characters. Limit: 5,000.
 
+## Pronunciations
+
+`{"word": "Siobhan", "spoken": "Shivawn"}`
+
+The narrator is handed `spoken` wherever `word` appears; the text is not changed. `spoken` uses letters, spaces, hyphens and apostrophes. For one place only, add `chapterId` and `paragraphId`; `before` and `after` (up to two neighbouring words, lower case) and `occurrence` (0 = the first in the paragraph) say which one. The list is complete, like the other lists: what is missing from it is removed, unless the file is `partial` or the pronunciation was added after `exportedAt`.
+
 ## Importing
 
-**Home / Library → Import** creates a new story with its chapters, story bible and notes. (If the file has the `projectId` of a story already there, it is previewed as an update instead.) When a file is added to another story as new chapters, its bible and notes are left out.
+**Home / Library → Import** creates a new story with its chapters, story bible and notes. (If the file has the `projectId` of a story already there, it is previewed as an update instead.) When a file is added to another story as new chapters, its bible, notes and pronunciations are left out.
 
 Importing from inside a story updates it if the file has its `projectId` or one of its chapter ids, or (for a file with no `projectId`) a chapter with the same title. Otherwise the chapters are added as new ones.
